@@ -96,6 +96,9 @@ resources: {}
 ## Custom pod annotations
 podAnnotations: {}
 
+## Custom labels applied to the Kafka StatefulSet and broker pod template
+workloadLabels: {}
+
 ## Node labels for pod assignment
 ## Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
 nodeSelector: {}

@@ -11,6 +11,9 @@ metadata:
     chart: {{ template "cp-kafka.chart" . }}
     release: {{ .Release.Name }}
     heritage: {{ .Release.Service }}
+{{- with .Values.workloadLabels }}
+{{ toYaml . | indent 4 }}
+{{- end }}
 spec:
   {{- if .Capabilities.APIVersions.Has "apps/v1" }}
   selector:
@@ -28,6 +31,9 @@ spec:
       labels:
         app: {{ template "cp-kafka.name" . }}
         release: {{ .Release.Name }}
+{{- with .Values.workloadLabels }}
+{{ toYaml . | indent 8 }}
+{{- end }}
       {{- if or .Values.podAnnotations .Values.prometheus.jmx.enabled }}
       annotations:
       {{- range $key, $value := .Values.podAnnotations }}
