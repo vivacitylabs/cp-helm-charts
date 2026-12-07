@@ -3,6 +3,44 @@ entries:
   cp-helm-charts:
   - apiVersion: v1
     appVersion: "1.0"
+    created: "2026-12-07T13:24:00.729781Z"
+    dependencies:
+    - condition: cp-kafka.enabled
+      name: cp-kafka
+      repository: file://./charts/cp-kafka
+      version: 0.1.0
+    - condition: cp-zookeeper.enabled
+      name: cp-zookeeper
+      repository: file://./charts/cp-zookeeper
+      version: 0.1.0
+    - condition: cp-schema-registry.enabled
+      name: cp-schema-registry
+      repository: file://./charts/cp-schema-registry
+      version: 0.1.0
+    - condition: cp-kafka-rest.enabled
+      name: cp-kafka-rest
+      repository: file://./charts/cp-kafka-rest
+      version: 0.1.0
+    - condition: cp-kafka-connect.enabled
+      name: cp-kafka-connect
+      repository: file://./charts/cp-kafka-connect
+      version: 0.1.0
+    - condition: cp-ksql-server.enabled
+      name: cp-ksql-server
+      repository: file://./charts/cp-ksql-server
+      version: 0.1.0
+    - condition: cp-control-center.enabled
+      name: cp-control-center
+      repository: file://./charts/cp-control-center
+      version: 0.1.0
+    description: A Helm chart for Confluent Platform Community Edition
+    digest: 0dcbdc55e394200197e06f72e0ef201d9d8abb03eb791784aa3ed26c4c0c3a59
+    name: cp-helm-charts
+    urls:
+    - https://vivacitylabs.github.io/cp-helm-charts/cp-helm-charts-0.4.4.tgz
+    version: 0.4.4
+  - apiVersion: v1
+    appVersion: "1.0"
     created: "2026-07-17T15:38:27.074544222+01:00"
     dependencies:
     - condition: cp-kafka.enabled
@@ -187,4 +225,4 @@ entries:
     urls:
     - cp-helm-charts-0.1.0.tgz
     version: 0.1.0
-generated: "2026-07-17T15:38:27.064578204+01:00"
+generated: "2026-12-07T13:24:00.727455Z"

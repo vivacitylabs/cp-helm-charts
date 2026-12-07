@@ -8,6 +8,9 @@ metadata:
     release: {{ .Release.Name }}
     heritage: {{ .Release.Service }}
 spec:
+  {{- if .Values.headlessService.publishNotReadyAddresses }}
+  publishNotReadyAddresses: true
+  {{- end }}
   ports:
     - port: {{ .Values.serverPort }}
       name: server
